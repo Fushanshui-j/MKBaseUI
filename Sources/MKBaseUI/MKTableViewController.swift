@@ -11,7 +11,7 @@ open class MKTableViewController: MKBaseViewController, UITableViewDataSource, U
 
     // MARK: - 生命周期
 
-    open override func viewDidLoad() {
+    @objc dynamic open override func viewDidLoad() {
         super.viewDidLoad()
     }
 

@@ -148,3 +148,9 @@ final class MKNamesPage: MKTableViewController {
 ## 作者与许可
 
 [Fushanshui](https://github.com/Fushanshui-j) · [LICENSE](LICENSE)
+
+## 在 XIB 或 Storyboard 中使用 Cell
+
+将表格或集合视图的 Cell 指定为 `MKTableViewBaseCell` 或 `MKCollectionViewBaseCell` 的业务子类，填写业务子类所在的 Module 和复用标识。使用独立 XIB 时注册对应的 UINib，Storyboard 原型 Cell 无需重复注册。
+
+纯代码创建时在初始化中调用 `setupUI()`、`addListeners()`。从 XIB 或 Storyboard 加载时在 `awakeFromNib()` 中调用，届时可以访问已连接的 IBOutlet。子类重写 `awakeFromNib()` 时须调用一次 `super.awakeFromNib()`，不要再手动调用这两个方法。表格 Cell 默认透明背景且无选中样式，可以在 `setupUI()` 中调整。

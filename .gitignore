@@ -6,3 +6,4 @@ xcuserdata/
 Pods/
 *.xcuserstate
 /.use-local-packages
+/Package.resolved

@@ -51,7 +51,7 @@ open class MKBaseViewController: UIViewController, MKNavigationBarVisibilityProv
     @objc dynamic open var keyboardShouldResignOnTouchOutside: Bool { true }
 
     // MARK: - 初始化
-    open override func viewDidLoad() {
+    @objc dynamic open override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
         setupUI()
@@ -59,13 +59,13 @@ open class MKBaseViewController: UIViewController, MKNavigationBarVisibilityProv
         addObservers()
     }
 
-    open override func viewWillDisappear(_ animated: Bool) {
+    @objc dynamic open override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         clearPageKeyboardConfiguration()
         restoreSwipeBackGestureOnExit()
     }
 
-    open override func viewDidAppear(_ animated: Bool) {
+    @objc dynamic open override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         applyPageKeyboardConfiguration()
         applySwipeBackPreferenceOnEntry()

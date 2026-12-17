@@ -10,7 +10,7 @@ open class MKCollectionViewController: MKBaseViewController, UICollectionViewDat
 
     // MARK: - 生命周期
 
-    open override func viewDidLoad() {
+    @objc dynamic open override func viewDidLoad() {
         super.viewDidLoad()
     }
 
