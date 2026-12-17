@@ -15,7 +15,7 @@ open class MKTableViewController: MKBaseViewController, UITableViewDataSource, U
         super.viewDidLoad()
     }
 
-    open override func setupUI() {
+    @objc dynamic open override func setupUI() {
         super.setupUI()
         view.addSubview(tableView)
         tableView.snp.makeConstraints { make in
@@ -28,14 +28,14 @@ open class MKTableViewController: MKBaseViewController, UITableViewDataSource, U
 
     /// 创建并配置 UITableView。子类可重写以返回自定义 UITableView 子类或使用不同初始化参数。
     /// 默认使用 `.plain` style，并调用 setTableView(_:) 进行配置。
-    @objc open func createTableView() -> UITableView {
+    @objc dynamic open func createTableView() -> UITableView {
         let tv = UITableView(frame: .zero, style: .plain)
         setTableView(tv)
         return tv
     }
 
     /// 对 tableView 进行默认配置。子类可重写以自定义配置。
-    @objc open func setTableView(_ tableView: UITableView) {
+    @objc dynamic open func setTableView(_ tableView: UITableView) {
         tableView.contentInsetAdjustmentBehavior = .always
         tableView.dataSource = self
         tableView.delegate = self
@@ -50,17 +50,17 @@ open class MKTableViewController: MKBaseViewController, UITableViewDataSource, U
         tableView.showsHorizontalScrollIndicator = false
     }
 
-    open func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+    @objc dynamic open func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         0
     }
 
-    open func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+    @objc dynamic open func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         fatalError("tableView(:cellForRowAt indexPath:) has not been implemented")
     }
 
-    open func scrollViewDidScroll(_ scrollView: UIScrollView) {
+    @objc dynamic open func scrollViewDidScroll(_ scrollView: UIScrollView) {
         listViewDidScrollCallback?(scrollView)
     }
 
-    open func listScrollView() -> UIScrollView { tableView }
+    @objc dynamic open func listScrollView() -> UIScrollView { tableView }
 }

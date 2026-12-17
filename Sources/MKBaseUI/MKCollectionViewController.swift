@@ -14,7 +14,7 @@ open class MKCollectionViewController: MKBaseViewController, UICollectionViewDat
         super.viewDidLoad()
     }
 
-    open override func setupUI() {
+    @objc dynamic open override func setupUI() {
         super.setupUI()
         view.addSubview(collectionView)
         collectionView.snp.makeConstraints { make in
@@ -26,7 +26,7 @@ open class MKCollectionViewController: MKBaseViewController, UICollectionViewDat
     }
 
     /// 创建 UICollectionViewLayout。子类可重写以返回自定义 layout。
-    @objc open func configCollectionViewLayout() -> UICollectionViewLayout {
+    @objc dynamic open func configCollectionViewLayout() -> UICollectionViewLayout {
         let flowLayout = UICollectionViewFlowLayout()
         flowLayout.scrollDirection = .vertical
         flowLayout.itemSize = CGSize(width: view.bounds.width, height: 44)
@@ -37,14 +37,14 @@ open class MKCollectionViewController: MKBaseViewController, UICollectionViewDat
 
     /// 创建并配置 UICollectionView。子类可重写以返回自定义 UICollectionView 子类。
     /// 默认实现使用 configCollectionViewLayout() 创建，再调用 configureCollectionView(_:) 配置。
-    @objc open func createCollectionView() -> UICollectionView {
+    @objc dynamic open func createCollectionView() -> UICollectionView {
         let cv = UICollectionView(frame: .zero, collectionViewLayout: configCollectionViewLayout())
         configureCollectionView(cv)
         return cv
     }
 
     /// 对 collectionView 进行默认配置。子类可重写以自定义配置。
-    @objc open func configureCollectionView(_ collectionView: UICollectionView) {
+    @objc dynamic open func configureCollectionView(_ collectionView: UICollectionView) {
         collectionView.contentInsetAdjustmentBehavior = .always
         collectionView.dataSource = self
         collectionView.delegate = self
@@ -53,17 +53,17 @@ open class MKCollectionViewController: MKBaseViewController, UICollectionViewDat
         collectionView.showsHorizontalScrollIndicator = false
     }
 
-    open func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+    @objc dynamic open func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         0
     }
 
-    open func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+    @objc dynamic open func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         fatalError("collectionView(:cellForRowAt indexPath:) has not been implemented")
     }
 
-    open func scrollViewDidScroll(_ scrollView: UIScrollView) {
+    @objc dynamic open func scrollViewDidScroll(_ scrollView: UIScrollView) {
         listViewDidScrollCallback?(scrollView)
     }
 
-    open func listScrollView() -> UIScrollView { collectionView }
+    @objc dynamic open func listScrollView() -> UIScrollView { collectionView }
 }

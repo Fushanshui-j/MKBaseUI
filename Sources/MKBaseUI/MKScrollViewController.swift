@@ -15,7 +15,7 @@ open class MKScrollViewController: MKBaseViewController, UIScrollViewDelegate, @
         super.viewDidLoad()
     }
 
-    open override func setupUI() {
+    @objc dynamic open override func setupUI() {
         super.setupUI()
         scrollView.delegate = self
         view.addSubview(scrollView)
@@ -29,23 +29,23 @@ open class MKScrollViewController: MKBaseViewController, UIScrollViewDelegate, @
 
     /// 创建并配置 UIScrollView。子类可重写以返回自定义 UIScrollView 子类。
     /// 默认实现在创建后调用 configureScrollView(_:) 进行配置。
-    @objc open func createScrollView() -> UIScrollView {
+    @objc dynamic open func createScrollView() -> UIScrollView {
         let sv = UIScrollView(frame: .zero)
         configureScrollView(sv)
         return sv
     }
 
     /// 对 scrollView 进行默认配置。子类可重写以自定义配置。
-    @objc open func configureScrollView(_ scrollView: UIScrollView) {
+    @objc dynamic open func configureScrollView(_ scrollView: UIScrollView) {
         scrollView.contentInsetAdjustmentBehavior = .always
         scrollView.backgroundColor = .clear
         scrollView.showsVerticalScrollIndicator = false
         scrollView.showsHorizontalScrollIndicator = false
     }
 
-    open func scrollViewDidScroll(_ scrollView: UIScrollView) {
+    @objc dynamic open func scrollViewDidScroll(_ scrollView: UIScrollView) {
         listViewDidScrollCallback?(scrollView)
     }
 
-    open func listScrollView() -> UIScrollView { scrollView }
+    @objc dynamic open func listScrollView() -> UIScrollView { scrollView }
 }

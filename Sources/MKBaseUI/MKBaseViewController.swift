@@ -39,16 +39,16 @@ open class MKBaseViewController: UIViewController, MKNavigationBarVisibilityProv
     }
 
     /// 是否启用抠边右滑返回手势
-    open var isSwipeBackEnabled: Bool {
+    @objc dynamic open var isSwipeBackEnabled: Bool {
         return true
     }
 
     /// 当前视图控制器是否启用 IQKeyboard, 默认 false
-    open var isEnableIQKeyboard: Bool { false }
+    @objc dynamic open var isEnableIQKeyboard: Bool { false }
     /// 自动添加IQToolbar功能。默认为 false。
-    open var isEnableIQAutoToolbar: Bool { false }
+    @objc dynamic open var isEnableIQAutoToolbar: Bool { false }
     /// 是否触摸键盘以外的地方退出键盘, 默认 true
-    open var keyboardShouldResignOnTouchOutside: Bool { true }
+    @objc dynamic open var keyboardShouldResignOnTouchOutside: Bool { true }
 
     // MARK: - 初始化
     open override func viewDidLoad() {
@@ -76,26 +76,26 @@ open class MKBaseViewController: UIViewController, MKNavigationBarVisibilityProv
     }
 
     /// 设置 UI 界面的方法
-    @objc open func setupUI() {
+    @objc dynamic open func setupUI() {
     }
 
     /// 加载数据，默认不会调用此方法，由子类去调用
-    @objc open func loadData() {
+    @objc dynamic open func loadData() {
 
     }
 
     /// 设置监听器
-    @objc open func addListeners() {
+    @objc dynamic open func addListeners() {
 
     }
 
     /// 子类重写: 添加观察者
-    @objc open func addObservers() {
+    @objc dynamic open func addObservers() {
 
     }
 
     /// 控制器移出的时候会调用 removeObserver 用以移出通知、KVO监听
-    @objc open func removeListeners() {
+    @objc dynamic open func removeListeners() {
         NotificationCenter.default.removeObserver(self)
     }
 }
