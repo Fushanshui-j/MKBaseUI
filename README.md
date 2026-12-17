@@ -2,6 +2,31 @@
 
 提供 UIKit 控制器和列表基类以及 JXPagingView 联动。支持 iOS 16 及以上，使用 Swift 6.2 工具链。
 
+## 运行完整示例
+
+```bash
+git clone https://github.com/Fushanshui-j/MKBaseUI.git
+open MKBaseUI/Example/MKBaseUIExample.xcodeproj
+```
+
+用支持 Swift 6.2 的 Xcode 打开[示例工程](Example/MKBaseUIExample.xcodeproj)，选择 **MKBaseUIExample** 和 iOS 16 或更高版本的 iPhone 模拟器，按 **⌘R**。工程直接引用仓库内的组件源码。首次解析第三方依赖时需要联网，真机运行还需选择签名团队。
+
+[查看完整示例源码](Example/Example.swift) · 集成到已有 App 时，只需参考页面和调用逻辑，保留自己项目的 App 入口。
+
+<img src="Docs/Example.jpg" width="280" alt="MKBaseUI 示例在 iPhone 模拟器中的运行效果">
+
+### 操作步骤与预期结果
+
+示例用同一份成员数据展示三种控制器和两种 Cell。可以沿以下路径阅读源码。
+
+| 操作 | 入口 | 要观察的行为 |
+| --- | --- | --- |
+| 滚动工作室成员 | `MKNamesPage`、`MemberRow` | 复用标识 row，名字和组别由每次配置写入 |
+| 点任意成员 | `MemberDetail` | 标题来自选中行，24 周的记录可以纵向滚动 |
+| 返回后点「网格」 | `MemberGrid` | 用自定义 FlowLayout 显示同一组成员，复用标识 tile |
+
+**移植到自己的页面**　把 names 换成业务数组，保持行数和取值来自同一份数据。表格和集合视图的 `setupUI()` 先调用 super，避免漏装基类创建的列表。详情页的四条边约束到 contentLayoutGuide，宽度约束到 frameLayoutGuide，因而文本能决定滚动高度，同时不会横向漂移。
+
 ## 集成
 
 ### Swift Package Manager
@@ -27,30 +52,7 @@ pod 'MKBaseUI', :git => 'https://github.com/Fushanshui-j/MKBaseUI.git', :branch 
 
 执行 `pod install` 后打开工作区。两种方式任选其一。
 
-## 运行案例 · 第一张可滚动的表格
-
-以下步骤使用 UIKit App。将 [MKExample.swift](Example/MKExample.swift) 加入应用 target，在 SceneDelegate 已创建 UIWindow、调用 makeKeyAndVisible() 之前设置根控制器。示例文件没有独立的 Xcode 工程，每次只加入当前组件的示例。
-
-```swift
-window?.rootViewController = UINavigationController(rootViewController: MKNamesPage())
-```
-
-第一次运行应看到标题「成员」和一行 Ada。将示例类中的两个 tableView 方法换成下面的代码，再次运行即可滚动查看 50 行。
-
-```swift
-override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-    50
-}
-
-override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-    let cell = tableView.dequeueReusableCell(withIdentifier: "name")
-        ?? UITableViewCell(style: .default, reuseIdentifier: "name")
-    cell.textLabel?.text = "成员 \(indexPath.row + 1)"
-    return cell
-}
-```
-
-### 选择合适的基类
+## 选择合适的基类
 
 | 场景 | 继承 | 主要覆写点 |
 | --- | --- | --- |
@@ -74,7 +76,7 @@ override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexP
 | 页面将离开 | 清除键盘设置并恢复手势 | 不要在这里永久移除后续还需要的监听 |
 | 控制器释放 | 调用 `removeListeners` | 清理自行持有的观察令牌，保留 `super` |
 
-### 将示例表格改成可复用的列表
+### 独立示例 · 在 loadData 中更新列表
 
 以下为独立页面。把它设为导航根页面，首次进入会看到三行。接入网络后，在成功回调中回到主线程更新 `names` 并执行 `reloadData()`。
 
@@ -116,34 +118,6 @@ final class MembersPage: MKTableViewController {
 ```
 
 **常见问题** `setTableView` 在表格初始化期间调用，应操作传入的参数，读取 `self.tableView` 可能再次触发懒加载。若重写 `createTableView()`，记得对新实例调用 `setTableView(_:)`。使用 JXPagingView 时，滚动回调需要先调用 `super.scrollViewDidScroll(scrollView)`，把滚动位置交给外层分页容器。
-
-## 示例源码与扩展点
-
-MKBaseViewController 提供 setupUI、addListeners、addObservers、removeListeners 等覆写点。列表分别继承 MKScrollViewController、MKTableViewController 和 MKCollectionViewController。覆写 setupUI 或 scrollViewDidScroll 时请调用 super，保留视图安装和 JXPagingView 的滚动联动。可用 MKTableViewBaseCell 和 MKCollectionViewBaseCell 定制单元格。
-
-SwiftPM 会自动引入 MKSupport；CocoaPods 需按上文在 Podfile 中同时声明 MKSupport 的 Git 地址。
-
-[示例源码](Example/MKExample.swift)
-
-```swift
-import UIKit
-import MKBaseUI
-
-final class MKNamesPage: MKTableViewController {
-    override func setupUI() {
-        super.setupUI()
-        title = "成员"
-    }
-
-    override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int { 1 }
-
-    override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = UITableViewCell(style: .default, reuseIdentifier: nil)
-        cell.textLabel?.text = "Ada"
-        return cell
-    }
-}
-```
 
 ## 作者与许可
 
