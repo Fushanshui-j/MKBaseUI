@@ -2,11 +2,21 @@
 
 提供 UIKit 控制器和列表基类以及 JXPagingView 联动。支持 iOS 16 及以上，使用 Swift 6.2 工具链。
 
-## 远端接入
+## 集成
 
-在 Xcode 的 Add Package Dependencies 中输入 `https://github.com/Fushanshui-j/MKBaseUI.git`，选择 Branch 并填写 `master`，把 `MKBaseUI` 产品添加到应用 target。
+### Swift Package Manager
 
-使用 CocoaPods 时，将以下声明放进 Podfile 的应用 target，执行 `pod install` 后打开工作区。多个组件共用的依赖只声明一次。
+在 Xcode 的 Add Package Dependencies 中输入 `https://github.com/Fushanshui-j/MKBaseUI.git`，选择分支 `master`，将 `MKBaseUI` 添加到 App Target。手写 Package.swift 时，分别加入以下两项。
+
+```swift
+// Package.dependencies
+.package(url: "https://github.com/Fushanshui-j/MKBaseUI.git", branch: "master")
+
+// target.dependencies
+.product(name: "MKBaseUI", package: "MKBaseUI")
+```
+
+### CocoaPods
 
 ```ruby
 pod 'MKNavigation', :git => 'https://github.com/Fushanshui-j/MKNavigation.git', :branch => 'master'
@@ -15,45 +25,7 @@ pod 'MKSupport', :git => 'https://github.com/Fushanshui-j/MKSupport.git', :branc
 pod 'MKBaseUI', :git => 'https://github.com/Fushanshui-j/MKBaseUI.git', :branch => 'master'
 ```
 
-## 本地接入
-
-Swift Package Manager 在 Xcode 选择 Add Package Dependencies → Add Local，选择本目录，将 MKBaseUI 添加到应用目标。
-
-CocoaPods 在应用 target 中加入以下内容，按实际目录调整路径并执行 `pod install`。
-
-```ruby
-pod 'MKNavigation', :path => '../MKNavigation'
-pod 'MKKeyboard', :path => '../MKKeyboard'
-pod 'MKSupport', :path => '../MKSupport'
-pod 'MKBaseUI', :path => '../MKBaseUI'
-```
-
-### 多个本地包一起开发
-
-单独添加本包时，SwiftPM 默认从 GitHub 的 `master` 读取 MKNavigation 和 MKKeyboard。若应用也直接添加了这两个包的本地目录，需要让本包使用相同路径，否则会出现 `Conflicting identity`。
-
-将以下目录放在同一层。只需保留实际使用的上层包。
-
-```text
-Components/
-├── MKNavigation/
-├── MKKeyboard/
-├── MKBaseUI/
-└── MKNavigationSwiftUI/
-```
-
-在 `Components` 中运行以下命令，然后在 Xcode 重新解析包依赖。标记文件只在本机生效，已加入 Git 忽略列表。
-
-```sh
-for package in MKBaseUI MKNavigationSwiftUI; do
-    if [ -d "$package" ]; then
-        touch "$package/.use-local-packages"
-        touch "$package/Package.swift"
-    fi
-done
-```
-
-在包目录运行 `swift package dump-package`，确认两项依赖均显示 `fileSystem`，路径指向上面的同级目录。若标记存在但缺少目录，请补齐源码。恢复远端时删除两个上层包各自的标记文件，更新 Package.swift 的修改时间，移除应用中相应的本地覆盖并重新解析。此开关只影响 SwiftPM 的这两个依赖。
+执行 `pod install` 后打开工作区。两种方式任选其一。
 
 ## 运行案例 · 第一张可滚动的表格
 
@@ -149,7 +121,7 @@ final class MembersPage: MKTableViewController {
 
 MKBaseViewController 提供 setupUI、addListeners、addObservers、removeListeners 等覆写点。列表分别继承 MKScrollViewController、MKTableViewController 和 MKCollectionViewController。覆写 setupUI 或 scrollViewDidScroll 时请调用 super，保留视图安装和 JXPagingView 的滚动联动。可用 MKTableViewBaseCell 和 MKCollectionViewBaseCell 定制单元格。
 
-SwiftPM 通过 master 引入 MKSupport。CocoaPods 需要在 Podfile 中另外指定 MKSupport 的本地路径或 Git 地址。
+SwiftPM 会自动引入 MKSupport；CocoaPods 需按上文在 Podfile 中同时声明 MKSupport 的 Git 地址。
 
 [示例源码](Example/MKExample.swift)
 
