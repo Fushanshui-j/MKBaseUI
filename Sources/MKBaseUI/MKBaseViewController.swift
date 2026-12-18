@@ -4,6 +4,36 @@ import MKKeyboard
 
 open class MKBaseViewController: UIViewController, MKNavigationBarVisibilityProviding, MKSwipeBackProviding, MKKeyboardProviding {
 
+    /// 新页面默认使用的背景图。请在创建控制器前设置，默认 nil，不影响已创建的页面。
+    public static var mk_backgroundImage: UIImage?
+
+    /// 当前页面的背景图。可在加载前或显示期间赋值，设置 nil 可单独关闭背景。
+    @objc dynamic open var mk_backgroundImage: UIImage? = MKBaseViewController.mk_backgroundImage {
+        didSet {
+            if isViewLoaded { updateBackgroundImage() }
+        }
+    }
+
+    /// 位于内容下方的背景视图，默认拉伸至整个页面。可按页面调整 contentMode。
+    public private(set) lazy var mk_backgroundImageView: UIImageView = {
+        let imageView = UIImageView()
+        imageView.contentMode = .scaleToFill
+        imageView.clipsToBounds = true
+        imageView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        return imageView
+    }()
+
+    private func updateBackgroundImage() {
+        guard let image = mk_backgroundImage else {
+            mk_backgroundImageView.image = nil
+            mk_backgroundImageView.removeFromSuperview()
+            return
+        }
+        mk_backgroundImageView.image = image
+        mk_backgroundImageView.frame = view.bounds
+        view.insertSubview(mk_backgroundImageView, at: 0)
+    }
+
     /// portrait   : 竖屏，肖像
     /// landscape  : 横屏，风景画
     open override var supportedInterfaceOrientations: UIInterfaceOrientationMask { .portrait }
@@ -54,6 +84,7 @@ open class MKBaseViewController: UIViewController, MKNavigationBarVisibilityProv
     @objc dynamic open override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
+        if mk_backgroundImage != nil { updateBackgroundImage() }
         setupUI()
         addListeners()
         addObservers()

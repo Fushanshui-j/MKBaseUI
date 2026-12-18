@@ -52,6 +52,23 @@ pod 'MKBaseUI', :git => 'https://github.com/Fushanshui-j/MKBaseUI.git', :branch 
 
 执行 `pod install` 后打开工作区。两种方式任选其一。
 
+## 全局背景和页面背景
+
+在创建首个页面之前设置默认背景。每个控制器在初始化时取得一份默认值，修改全局值不会改变已经创建的页面。默认值为 `nil`，此时不添加背景图。
+
+```swift
+MKBaseViewController.mk_backgroundImage = UIImage(named: "DefaultBackground")
+
+let page = MKBaseViewController()
+page.mk_backgroundImage = UIImage(named: "DetailBackground")
+page.mk_backgroundImageView.contentMode = .scaleAspectFill
+
+let plain = MKBaseViewController()
+plain.mk_backgroundImage = nil
+```
+
+页面显示期间也可以重新赋值。图片覆盖整个页面，默认使用 `.scaleToFill`。如果列表遮住了背景，请将列表和需要透出背景的 Cell 背景设为透明。
+
 ## 选择合适的基类
 
 | 场景 | 继承 | 主要覆写点 |
