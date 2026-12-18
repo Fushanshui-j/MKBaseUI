@@ -1,5 +1,5 @@
 {
-  "originHash" : "bde999cda6dd485392af9424046daf926c0520d160a2601b94e6263dcc95dfda",
+  "originHash" : "7468b320747a5b7332fb22c00a46a2177eb90b8826ef6500498e379aeb476875",
   "pins" : [
     {
       "identity" : "iqkeyboardcore",
@@ -89,24 +89,6 @@
       "state" : {
         "revision" : "fbbf965d7396bd99ac1ce88a80b6c950b85313f6",
         "version" : "1.4.1"
-      }
-    },
-    {
-      "identity" : "mkkeyboard",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/Fushanshui-j/MKKeyboard.git",
-      "state" : {
-        "branch" : "master",
-        "revision" : "a1f4a1aa43beadcecb926949e8532e50dd461fbe"
-      }
-    },
-    {
-      "identity" : "mknavigation",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/Fushanshui-j/MKNavigation.git",
-      "state" : {
-        "branch" : "master",
-        "revision" : "9ca144a8a06e50527e1cb154e2205829f1864182"
       }
     },
     {

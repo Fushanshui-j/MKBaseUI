@@ -30,6 +30,18 @@ final class MKSceneDelegate: UIResponder, UIWindowSceneDelegate {
 
 private let names = ["Ada", "Grace", "Lin", "Maya", "Theo", "June", "Sam", "Leo", "Nora", "Max", "Zoe", "Noah"]
 
+private func pageBackgroundImage() -> UIImage {
+    let rect = CGRect(x: 0.0, y: 0.0, width: 1, height: 1)
+    let format = UIGraphicsImageRendererFormat()
+    format.scale = 1
+    format.opaque = false
+    format.preferredRange = .standard
+    return UIGraphicsImageRenderer(size: rect.size, format: format).image { context in
+        context.cgContext.setFillColor(UIColor.systemBackground.cgColor)
+        context.cgContext.fill(rect)
+    }
+}
+
 final class MemberRow: MKTableViewBaseCell {
     override func setupUI() {
         super.setupUI()
@@ -41,6 +53,7 @@ final class MKNamesPage: MKTableViewController {
     override func setupUI() {
         super.setupUI()
         title = "工作室成员"
+        backgroundImage = pageBackgroundImage()
         tableView.register(MemberRow.self, forCellReuseIdentifier: "row")
         tableView.rowHeight = 76
         navigationItem.rightBarButtonItem = UIBarButtonItem(title: "网格", primaryAction: UIAction { [weak self] _ in
@@ -73,6 +86,7 @@ final class MemberGrid: MKCollectionViewController {
     override func setupUI() {
         super.setupUI()
         title = "成员网格"
+        backgroundImage = pageBackgroundImage()
         collectionView.register(MKCollectionViewBaseCell.self, forCellWithReuseIdentifier: "tile")
     }
 
@@ -99,6 +113,7 @@ final class MemberGrid: MKCollectionViewController {
 final class MemberDetail: MKScrollViewController {
     override func setupUI() {
         super.setupUI()
+        backgroundImage = pageBackgroundImage()
         let label = UILabel()
         label.numberOfLines = 0
         label.text = (1...24).map { "第 \($0) 周 · 已提交工作记录" }.joined(separator: "\n\n")

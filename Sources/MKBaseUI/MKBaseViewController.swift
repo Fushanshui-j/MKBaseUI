@@ -5,17 +5,19 @@ import MKKeyboard
 open class MKBaseViewController: UIViewController, MKNavigationBarVisibilityProviding, MKSwipeBackProviding, MKKeyboardProviding {
 
     /// 新页面默认使用的背景图。请在创建控制器前设置，默认 nil，不影响已创建的页面。
-    public static var mk_backgroundImage: UIImage?
+    public static var defaultBackgroundImage: UIImage?
 
     /// 当前页面的背景图。可在加载前或显示期间赋值，设置 nil 可单独关闭背景。
-    @objc dynamic open var mk_backgroundImage: UIImage? = MKBaseViewController.mk_backgroundImage {
+    @objc dynamic open var backgroundImage: UIImage? = MKBaseViewController.defaultBackgroundImage {
         didSet {
-            if isViewLoaded { updateBackgroundImage() }
+            if isViewLoaded {
+                updateBackgroundImage()
+            }
         }
     }
 
     /// 位于内容下方的背景视图，默认拉伸至整个页面。可按页面调整 contentMode。
-    public private(set) lazy var mk_backgroundImageView: UIImageView = {
+    public private(set) lazy var backgroundImageView: UIImageView = {
         let imageView = UIImageView()
         imageView.contentMode = .scaleToFill
         imageView.clipsToBounds = true
@@ -23,15 +25,16 @@ open class MKBaseViewController: UIViewController, MKNavigationBarVisibilityProv
         return imageView
     }()
 
+    // 更新页面的背景图像
     private func updateBackgroundImage() {
-        guard let image = mk_backgroundImage else {
-            mk_backgroundImageView.image = nil
-            mk_backgroundImageView.removeFromSuperview()
-            return
+        if let image = backgroundImage {
+            backgroundImageView.image = image
+            backgroundImageView.frame = view.bounds
+            view.insertSubview(backgroundImageView, at: 0)
+        } else {
+            backgroundImageView.image = nil
+            backgroundImageView.removeFromSuperview()
         }
-        mk_backgroundImageView.image = image
-        mk_backgroundImageView.frame = view.bounds
-        view.insertSubview(mk_backgroundImageView, at: 0)
     }
 
     /// portrait   : 竖屏，肖像
@@ -83,8 +86,11 @@ open class MKBaseViewController: UIViewController, MKNavigationBarVisibilityProv
     // MARK: - 初始化
     @objc dynamic open override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .systemBackground
-        if mk_backgroundImage != nil { updateBackgroundImage() }
+
+        if backgroundImage != nil {
+            updateBackgroundImage()
+        }
+
         setupUI()
         addListeners()
         addObservers()
